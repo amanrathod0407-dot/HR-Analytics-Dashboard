@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml
+.vscode/
+.idea/
+*.log
+.DS_Store
+dashboard_backup/
+25KM
