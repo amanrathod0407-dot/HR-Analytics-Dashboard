@@ -4,7 +4,15 @@ import plotly.express as px
 import plotly.graph_objects as go
 import numpy as np
 
-st.set_page_config(page_title="Executive HR Command Center", layout="wide", initial_sidebar_state="expanded")
+# Safe page configuration for multi-page architectures
+try:
+    st.set_page_config(
+        page_title="Executive HR Command Center",
+        layout="wide",
+        initial_sidebar_state="expanded"
+    )
+except st.errors.StreamlitAPIException:
+    pass
 
 # Custom CSS for Sleek Sidebar & Professional Enterprise UI
 st.markdown("""
@@ -91,7 +99,7 @@ selected_depts = st.sidebar.multiselect("Department", options=df['Department'].u
 selected_ot = st.sidebar.multiselect("Overtime Status", options=['Yes', 'No'], default=['Yes', 'No'])
 salary_range = st.sidebar.slider("Salary Range ($)", int(df['Salary'].min()), int(df['Salary'].max()), (int(df['Salary'].min()), int(df['Salary'].max())))
 
-# 🔍 New Addition: Sidebar Search Box for Employee ID
+# Sidebar Search Box for Employee ID
 st.sidebar.markdown("---")
 search_query = st.sidebar.text_input("🔍 Search Employee ID", placeholder="e.g. EMP-0045")
 
@@ -103,6 +111,12 @@ if selected_ot:
 # Apply Search Filter if entered
 if search_query:
     filtered_df = filtered_df[filtered_df['Employee_ID'].str.contains(search_query, case=False, na=False)]
+
+# Dynamic Alert Banner if Attrition is high
+if len(filtered_df) > 0:
+    current_att_rate = (filtered_df['Attrition'] == 'Yes').mean() * 100
+    if current_att_rate > 15.0:
+        st.warning(f"⚠️ **High Attrition Alert:** Current filtered segment shows an attrition rate of {current_att_rate:.1f}%, which is above the 15% threshold.")
 
 # Executive Top KPIs - Balanced 2 Rows
 r1_c1, r1_c2, r1_c3 = st.columns(3)
@@ -159,7 +173,7 @@ with col2:
 
 st.markdown("---")
 
-# Data Table & 📥 New Feature: CSV Download Button Header
+# Data Table & 📥 CSV Download Button Header
 col_t1, col_t2 = st.columns([3, 1])
 with col_t1:
     st.subheader("📋 Filtered Workforce Directory")

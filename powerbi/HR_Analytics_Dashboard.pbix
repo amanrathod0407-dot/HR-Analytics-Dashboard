@@ -1,0 +1,22 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Assuming 'dataset' is the dataframe loaded from Power BI
+# Let's clean and prepare the HR data
+df = dataset.copy()
+
+# Drop duplicates if any
+df = df.drop_duplicates()
+
+# Calculate basic HR metrics
+total_employees = len(df)
+print(f"Total Employees: {total_employees}")
+
+# Display summary statistics or correlation
+plt.figure(figsize=(8, 5))
+sns.countplot(x='Department', hue='Attrition', data=df)
+plt.title('Attrition Count by Department')
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
